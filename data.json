@@ -1,0 +1,36 @@
+{
+    "student": {
+        "name": "John Anderson",
+        "studentId": "SA-2024-001",
+        "assessmentDate": "2024-12-27",
+        "overallScore": 7.5,
+        "skills": {
+            "pronunciation": {
+                "score": 8.0,
+                "maxScore": 9,
+                "feedback": "Clear articulation with minimal accent interference"
+            },
+            "fluency": {
+                "score": 7.5,
+                "maxScore": 9,
+                "feedback": "Good flow with occasional hesitations"
+            },
+            "vocabulary": {
+                "score": 7.0,
+                "maxScore": 9,
+                "feedback": "Adequate range with some advanced terms"
+            },
+            "grammar": {
+                "score": 7.5,
+                "maxScore": 9,
+                "feedback": "Strong grammatical control with minor errors"
+            }
+        },
+        "detailedScores": {
+            "wordAccuracy": 92,
+            "sentenceAccuracy": 88,
+            "coherence": 85,
+            "taskCompletion": 90
+        }
+    }
+}

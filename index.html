@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Speaking Assessment Report - View detailed performance analysis">
+    <title>Speaking Assessment Report | Professional Evaluation</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>Loading assessment data...</p>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="report-header">
+            <div class="header-content">
+                <h1>🎓 Speaking Assessment Report</h1>
+                <div class="student-info-header">
+                    <div class="info-row">
+                        <span class="label">Student:</span>
+                        <span class="value" id="studentName">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">ID:</span>
+                        <span class="value" id="studentId">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Date:</span>
+                        <span class="value" id="assessmentDate">-</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Score Summary Section -->
+        <section class="score-summary-section">
+            <h2 class="section-title">Summary of Scores</h2>
+
+            <!-- Score Standard Tabs -->
+            <div class="score-tabs">
+                <button class="tab-button active" data-standard="speechace">Speechace</button>
+                <button class="tab-button" data-standard="cefr">CEFR</button>
+                <button class="tab-button" data-standard="ielts">IELTS</button>
+            </div>
+
+            <!-- Score Display Container -->
+            <div class="score-display-container">
+                <!-- Score Badge -->
+                <div class="score-badge">
+                    <div class="badge-icon">🏆</div>
+                    <div class="badge-score" id="badgeScore">-</div>
+                    <div class="badge-label" id="badgeLabel">Overall</div>
+                </div>
+
+                <!-- Skills Progress Bars -->
+                <div class="skills-progress">
+                    <!-- Pronunciation -->
+                    <div class="skill-progress-item">
+                        <div class="skill-progress-header">
+                            <span class="skill-name">🗣️ Pronunciation</span>
+                            <span class="skill-score-value" id="pronunciationScoreDisplay">-</span>
+                        </div>
+                        <div class="horizontal-progress-bar">
+                            <div class="horizontal-progress-fill" id="pronunciationBar"></div>
+                        </div>
+                    </div>
+
+                    <!-- Fluency -->
+                    <div class="skill-progress-item">
+                        <div class="skill-progress-header">
+                            <span class="skill-name">⚡ Fluency</span>
+                            <span class="skill-score-value" id="fluencyScoreDisplay">-</span>
+                        </div>
+                        <div class="horizontal-progress-bar">
+                            <div class="horizontal-progress-fill" id="fluencyBar"></div>
+                        </div>
+                    </div>
+
+                    <!-- Vocabulary -->
+                    <div class="skill-progress-item">
+                        <div class="skill-progress-header">
+                            <span class="skill-name">📚 Vocabulary</span>
+                            <span class="skill-score-value" id="vocabularyScoreDisplay">-</span>
+                        </div>
+                        <div class="horizontal-progress-bar">
+                            <div class="horizontal-progress-fill" id="vocabularyBar"></div>
+                        </div>
+                    </div>
+
+                    <!-- Grammar -->
+                    <div class="skill-progress-item">
+                        <div class="skill-progress-header">
+                            <span class="skill-name">✍️ Grammar</span>
+                            <span class="skill-score-value" id="grammarScoreDisplay">-</span>
+                        </div>
+                        <div class="horizontal-progress-bar">
+                            <div class="horizontal-progress-fill" id="grammarBar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Descriptive Feedback Section -->
+        <section class="feedback-section">
+            <h2 class="section-title">Descriptive Feedback</h2>
+
+            <div class="feedback-grid">
+                <!-- Overall Feedback -->
+                <div class="feedback-card">
+                    <h3 class="feedback-title">💬 Overall Performance</h3>
+                    <p class="feedback-text" id="overallFeedback">Loading feedback...</p>
+                </div>
+
+                <!-- Pronunciation Feedback -->
+                <div class="feedback-card">
+                    <h3 class="feedback-title">🗣️ Pronunciation</h3>
+                    <p class="feedback-text" id="pronunciationFeedback">-</p>
+                </div>
+
+                <!-- Fluency Feedback -->
+                <div class="feedback-card">
+                    <h3 class="feedback-title">⚡ Fluency</h3>
+                    <p class="feedback-text" id="fluencyFeedback">-</p>
+                </div>
+
+                <!-- Vocabulary Feedback -->
+                <div class="feedback-card">
+                    <h3 class="feedback-title">📚 Vocabulary</h3>
+                    <p class="feedback-text" id="vocabularyFeedback">-</p>
+                </div>
+
+                <!-- Grammar Feedback -->
+                <div class="feedback-card">
+                    <h3 class="feedback-title">✍️ Grammar</h3>
+                    <p class="feedback-text" id="grammarFeedback">-</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <h2 class="section-title">📊 Visual Analysis</h2>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Skills Radar Chart</h3>
+                    <canvas id="radarChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Skills Comparison</h3>
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional Metrics Section -->
+        <section class="metrics-section">
+            <h2 class="section-title">📈 Detailed Metrics</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-icon">📝</span>
+                        <span class="metric-name">Word Accuracy</span>
+                    </div>
+                    <div class="metric-value" id="wordAccuracy">-</div>
+                    <div class="metric-bar-container">
+                        <div class="metric-bar-fill" id="wordAccuracyBar"></div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-icon">💬</span>
+                        <span class="metric-name">Sentence Accuracy</span>
+                    </div>
+                    <div class="metric-value" id="sentenceAccuracy">-</div>
+                    <div class="metric-bar-container">
+                        <div class="metric-bar-fill" id="sentenceAccuracyBar"></div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-icon">🔗</span>
+                        <span class="metric-name">Coherence</span>
+                    </div>
+                    <div class="metric-value" id="coherence">-</div>
+                    <div class="metric-bar-container">
+                        <div class="metric-bar-fill" id="coherenceBar"></div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-icon">✅</span>
+                        <span class="metric-name">Task Completion</span>
+                    </div>
+                    <div class="metric-value" id="taskCompletion">-</div>
+                    <div class="metric-bar-container">
+                        <div class="metric-bar-fill" id="taskCompletionBar"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+
+</html>
